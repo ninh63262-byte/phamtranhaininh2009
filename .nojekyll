@@ -1,0 +1,939 @@
+NINH.DEV
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NINH.DEV | Phạm Trần Hải Ninh</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --blue: #2563eb;
+    --cyan: #06b6d4;
+    --purple: #8054e9;
+    --dark: #172554;
+    --gray: #64748b;
+    --bg: #f3f7ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    color: var(--dark);
+    background:
+        radial-gradient(circle at 10% 10%, #dbeafe, transparent 30%),
+        radial-gradient(circle at 90% 40%, #ede9fe, transparent 30%),
+        var(--bg);
+    overflow-x: hidden;
+}
+
+a { text-decoration: none; }
+
+/* THANH MENU */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #dbeafe;
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--blue);
+}
+
+.logo span { color: var(--purple); }
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.menu a {
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.menu a:hover { color: var(--blue); }
+
+/* BANNER */
+
+.hero {
+    max-width: 1200px;
+    min-height: 600px;
+    margin: 40px auto;
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 55px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 35px;
+    background: linear-gradient(125deg,#fff,#e0f2fe,#ede9fe);
+    box-shadow: 0 15px 50px #2563eb18;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(#2563eb25 1px,transparent 1px);
+    background-size: 25px 25px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.tag {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #dbeafe;
+    color: var(--blue);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(38px,5vw,65px);
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg,var(--blue),var(--cyan),var(--purple));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--gray);
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.button {
+    display: inline-block;
+    padding: 14px 26px;
+    color: white;
+    font-weight: 700;
+    border-radius: 12px;
+    background: linear-gradient(100deg,var(--blue),var(--purple));
+    box-shadow: 0 8px 25px #2563eb40;
+    transition: .3s;
+}
+
+.button:hover {
+    transform: translateY(-5px);
+}
+
+.photo-frame {
+    position: relative;
+    z-index: 2;
+    padding: 7px;
+    border-radius: 28px;
+    background: linear-gradient(135deg,#38bdf8,#2563eb,#a78bfa);
+    box-shadow: 0 20px 45px #2563eb35;
+    animation: floating 4s ease-in-out infinite;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 440px;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 22px;
+}
+
+@keyframes floating {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* CÁC PHẦN CHUNG */
+
+section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 65px 25px;
+    scroll-margin-top: 90px;
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.section-title::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 30px;
+    margin-right: 13px;
+    vertical-align: middle;
+    border-radius: 10px;
+    background: linear-gradient(var(--blue),var(--purple));
+}
+
+.section-description {
+    color: var(--gray);
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* THẺ THÔNG TIN */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 22px;
+}
+
+.card {
+    padding: 27px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px #2563eb0c;
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #93c5fd;
+    box-shadow: 0 15px 35px #2563eb22;
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    border-radius: 17px;
+    background: #eff6ff;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    font-size: 17px;
+    color: #1e3a8a;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* SỞ THÍCH */
+
+.hobby-card .card-icon {
+    background: linear-gradient(135deg,#eff6ff,#ede9fe);
+}
+
+/* CÂU LẠC BỘ */
+
+.club-featured {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+    padding: 30px;
+    border-radius: 26px;
+    background: linear-gradient(120deg,#e5f0ff,#f1eaff);
+    border: 1px solid #c7d2fe;
+    margin-bottom: 35px;
+}
+
+.club-featured h3 {
+    font-size: 25px;
+    color: #4338ca;
+    margin: 12px 0;
+}
+
+.club-featured p {
+    color: #52627d;
+    line-height: 1.8;
+}
+
+.club-featured img {
+    width: 100%;
+    max-height: 330px;
+    object-fit: contain;
+    border-radius: 18px;
+    background: white;
+}
+
+.club-label {
+    display: inline-block;
+    padding: 8px 13px;
+    background: #e9ddff;
+    color: #7042c8;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.group-title {
+    margin: 28px 0 18px;
+    color: #334b80;
+    font-size: 20px;
+}
+
+.club-card {
+    min-height: 180px;
+}
+
+/* CA SĨ YÊU THÍCH */
+
+.artist-box {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 35px;
+    align-items: center;
+    padding: 30px;
+    background: linear-gradient(125deg,#eaf3ff,#f2edff);
+    border: 1px solid #d9d8fa;
+    border-radius: 28px;
+}
+
+.artist-box img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 20px;
+    background: #e5e7fa;
+}
+
+.artist-box h3 {
+    font-size: clamp(30px,4vw,45px);
+    margin: 12px 0;
+    background: linear-gradient(90deg,var(--blue),var(--purple));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.artist-box p {
+    color: var(--gray);
+    line-height: 1.9;
+}
+
+.artist-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--purple);
+    letter-spacing: 2px;
+}
+
+/* ƯỚC MƠ */
+
+.future-card {
+    background: white;
+}
+
+/* LIÊN HỆ */
+
+.contact-box {
+    padding: 45px 30px;
+    text-align: center;
+    border-radius: 28px;
+    background: linear-gradient(120deg,#e0f2fe,#ede9fe);
+    border: 1px solid white;
+}
+
+.contact-box h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.contact-box > p {
+    color: var(--gray);
+    margin-bottom: 30px;
+}
+
+.contact-list {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    color: var(--dark);
+    padding: 16px 22px;
+    border-radius: 15px;
+    box-shadow: 0 7px 20px #2563eb12;
+    transition: .3s;
+}
+
+.contact-item:hover {
+    transform: translateY(-5px);
+    color: var(--blue);
+}
+
+.contact-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    color: white;
+    background: #1877f2;
+    border-radius: 50%;
+    font-size: 23px;
+}
+
+.phone-icon {
+    background: #8054e9;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 40px 20px;
+    text-align: center;
+    background: white;
+    border-top: 1px solid #dbeafe;
+    color: var(--gray);
+}
+
+footer p {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+/* HIỆU ỨNG XUẤT HIỆN */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ĐIỆN THOẠI */
+
+@media(max-width:768px) {
+    nav {
+        flex-direction: column;
+    }
+
+    .menu {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        margin: 20px 12px;
+        padding: 35px 22px;
+        gap: 35px;
+    }
+
+    .photo-frame img {
+        height: 380px;
+    }
+
+    .club-featured,
+    .artist-box {
+        grid-template-columns: 1fr;
+    }
+
+    .artist-box img {
+        height: 350px;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+
+    section {
+        padding: 45px 18px;
+    }
+}
+
+@media(max-width:430px) {
+    .menu {
+        gap: 10px;
+    }
+
+    .menu a {
+        font-size: 11px;
+    }
+
+    .contact-list {
+        flex-direction: column;
+    }
+
+    .contact-item {
+        justify-content: center;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+
+<header>
+<nav>
+    <div class="logo">NINH<span>.DEV</span></div>
+
+    <div class="menu">
+        <a href="#home">Trang chủ</a>
+        <a href="#about">Giới thiệu</a>
+        <a href="#hobbies">Sở thích</a>
+        <a href="#clubs">Câu lạc bộ</a>
+        <a href="#artist">Ca sĩ yêu thích</a>
+        <a href="#future">Tương lai</a>
+        <a href="#contact">Liên hệ</a>
+    </div>
+</nav>
+</header>
+
+<!-- BANNER -->
+
+<main id="home" class="hero">
+
+    <div class="hero-content">
+        <div class="tag">✦ WELCOME TO MY PERSONAL WEBSITE</div>
+
+        <h1>
+            Xin chào!<br>
+            Tôi là <span class="gradient-text">Hải Ninh.</span>
+        </h1>
+
+        <p>
+            Tôi là Phạm Trần Hải Ninh – học sinh lớp 12A4
+            của Trường THPT Hòn Gai. Tôi yêu thích công nghệ,
+            thể thao và những trải nghiệm thú vị cùng bạn bè.
+        </p>
+
+        <a href="#about" class="button">Khám phá về tôi ↓</a>
+    </div>
+
+    <div class="photo-frame">
+        <img src="ninh 2.jpg" alt="Ảnh cá nhân Hải Ninh">
+    </div>
+
+</main>
+<section id="about" class="reveal">
+
+    <h2 class="section-title">Giới thiệu bản thân</h2>
+    <p class="section-description">
+        Những thông tin cơ bản về tôi.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-icon">👤</div>
+            <h3>Họ và tên</h3>
+            <p>Phạm Trần Hải Ninh</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🎂</div>
+            <h3>Ngày sinh</h3>
+            <p>02/01/2009</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📚</div>
+            <h3>Lớp học</h3>
+            <p>12A4</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🏫</div>
+            <h3>Trường học</h3>
+            <p>Trường THPT Hòn Gai</p>
+        </div>
+
+    </div>
+</section>
+<section id="hobbies" class="reveal">
+
+    <h2 class="section-title">Sở thích của tôi</h2>
+    <p class="section-description">
+        Những điều tôi yêu thích trong cuộc sống.
+    </p>
+
+    <div class="grid">
+
+        <div class="card hobby-card">
+            <div class="card-icon">🎮</div>
+            <h3>Chơi game</h3>
+            <p>Trải nghiệm những thử thách thú vị trong thế giới game.</p>
+        </div>
+
+        <div class="card hobby-card">
+            <div class="card-icon">🎬</div>
+            <h3>Xem phim</h3>
+            <p>Khám phá những câu chuyện và thế giới mới qua phim ảnh.</p>
+        </div>
+
+        <div class="card hobby-card">
+            <div class="card-icon">🎧</div>
+            <h3>Nghe nhạc</h3>
+            <p>Thư giãn với những giai điệu yêu thích.</p>
+        </div>
+
+        <div class="card hobby-card">
+            <div class="card-icon">⚽</div>
+            <h3>Chơi đá bóng</h3>
+            <p>Rèn luyện sức khỏe và tận hưởng niềm vui thể thao.</p>
+        </div>
+
+        <div class="card hobby-card">
+            <div class="card-icon">🖥️</div>
+            <h3>Đi net cùng bạn bè</h3>
+            <p>Cùng nhau chơi game, trò chuyện và tạo nên những kỷ niệm vui vẻ.</p>
+        </div>
+
+    </div>
+</section>
+<section id="clubs" class="reveal">
+
+    <h2 class="section-title">Câu lạc bộ ngoại khóa</h2>
+
+    <p class="section-description">
+        Những câu lạc bộ ngoại khóa giúp tôi khám phá sở thích,
+        phát triển kỹ năng và có thêm những trải nghiệm đáng nhớ
+        trong quãng đời học sinh.
+    </p>
+
+        <div class="card club-card basketball-card">
+
+    <div class="club-logo">
+        <img src="bong ro.jpg"
+             alt="Logo Câu lạc bộ bóng rổ">
+    </div>
+
+    <h3>Câu lạc bộ bóng rổ</h3>
+
+    <p>
+        Đây là câu lạc bộ tôi yêu thích nhất.
+        Năm lớp 10, tôi từng tham gia hoạt động bóng rổ
+        và đạt được huy chương vàng ở nội dung 3v3.
+        Đây là một kỷ niệm đáng nhớ trong quãng đời học sinh.
+    </p>
+
+    <span class="club-label">
+        🏆 HUY CHƯƠNG VÀNG – 3V3
+    </span>
+
+       <div class="basketball-achievement">
+        <img src="ninh 3.jpg"
+             alt="Hải Ninh nhận huy chương vàng bóng rổ">
+
+        <span>Khoảnh khắc nhận huy chương vàng 3v3</span>
+    </div>
+
+</div>
+    </div>
+    <div class="grid club-grid">
+
+        <!-- CÂU LẠC BỘ CẦU LÔNG -->
+        <div class="card club-card">
+            <div class="club-logo">
+                <img src="cau long.jpg"
+                     alt="Logo Câu lạc bộ cầu lông">
+            </div>
+
+            <h3>Câu lạc bộ cầu lông</h3>
+
+            <p>
+                Nơi rèn luyện sức khỏe, sự nhanh nhẹn,
+                khả năng phản xạ và tinh thần thể thao.
+            </p>
+        </div>
+
+        <!-- CÂU LẠC BỘ THANH NIÊN XUNG KÍCH -->
+        <div class="card club-card">
+            <div class="club-logo">
+                <img src="tnxk.jpg"
+                     alt="Logo Câu lạc bộ thanh niên xung kích">
+            </div>
+
+            <h3>Câu lạc bộ thanh niên xung kích</h3>
+
+            <p>
+                Tham gia các hoạt động tình nguyện,
+                hỗ trợ nhà trường và lan tỏa tinh thần
+                trách nhiệm trong cộng đồng.
+            </p>
+        </div>
+
+        <!-- CÂU LẠC BỘ HÁT VÀ DỤNG CỤ -->
+        <div class="card club-card">
+            <div class="club-logo">
+                <img src="clb hat.jpg"
+                     alt="Logo Câu lạc bộ hát và dụng cụ">
+            </div>
+
+            <h3>Câu lạc bộ hát và dụng cụ</h3>
+
+            <p>
+                Không gian dành cho những bạn yêu âm nhạc,
+                ca hát và các hoạt động biểu diễn nghệ thuật.
+            </p>
+        </div>
+
+        <!-- HÒN GAI RADIO -->
+        <div class="card club-card">
+            <div class="club-logo">
+                <img src="radio.jpg"
+                     alt="Logo Hòn Gai Radio">
+            </div>
+
+            <h3>Hòn Gai Radio</h3>
+
+            <p>
+                Nơi chia sẻ những câu chuyện học đường,
+                sáng tạo nội dung và truyền tải thông điệp
+                ý nghĩa đến mọi người.
+            </p>
+        </div>
+</section>
+<section id="artist" class="reveal">
+
+    <h2 class="section-title">Ca sĩ yêu thích</h2>
+
+    <p class="section-description">
+        Nghệ sĩ âm nhạc để lại dấu ấn và truyền cảm hứng cho tôi.
+    </p>
+
+    <div class="artist-box">
+
+        <div>
+            <img src="dangrangto.jpg"
+                 alt="Ảnh rapper Dangrangto">
+        </div>
+
+        <div>
+            <span class="artist-label">MY FAVORITE ARTIST</span>
+
+            <h3>DANGRANGTO</h3>
+
+            <p>
+                Dangrangto là nghệ danh của Trần Hải Đăng,
+                một rapper Việt Nam mà tôi yêu thích.
+                Tôi yêu thích phong cách âm nhạc,
+                cá tính nghệ thuật và những sản phẩm
+                âm nhạc mang dấu ấn riêng của anh.
+            </p>
+
+            <br>
+
+            <p>
+                Âm nhạc là một phần giúp tôi thư giãn,
+                giải trí và tạo thêm cảm hứng trong cuộc sống.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+<section id="future" class="reveal">
+
+    <h2 class="section-title">Ước mơ và định hướng tương lai</h2>
+
+    <p class="section-description">
+        Tôi mong muốn được học tập trong môi trường đại học
+        năng động và phát triển bản thân trong lĩnh vực
+        kỹ thuật, công nghệ.
+    </p>
+
+    <div class="grid">
+
+        <div class="card future-card">
+            <div class="card-icon">🎓</div>
+            <h3>Đại học Bách khoa Hà Nội</h3>
+            <p>
+                Ngôi trường tôi mong muốn được học tập,
+                phát triển kiến thức và theo đuổi đam mê kỹ thuật.
+            </p>
+        </div>
+
+        <div class="card future-card">
+            <div class="card-icon">🏛️</div>
+            <h3>Đại học Quốc gia Hà Nội</h3>
+            <p>
+                Môi trường học tập đa ngành với nhiều
+                cơ hội phát triển bản thân.
+            </p>
+        </div>
+
+        <div class="card future-card">
+            <div class="card-icon">⚙️</div>
+            <h3>Khối ngành kỹ thuật</h3>
+            <p>
+                Hướng tới những ngành học liên quan
+                đến kỹ thuật, công nghệ và sáng tạo.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<section id="contact" class="reveal">
+
+    <div class="contact-box">
+
+        <h2>Kết nối với tôi nhé!</h2>
+
+        <p>
+            Cảm ơn bạn đã ghé thăm website cá nhân của tôi.
+            Hãy kết nối để cùng chia sẻ những điều thú vị!
+        </p>
+
+        <div class="contact-list">
+
+            <a class="contact-item"
+               href="https://www.facebook.com/share/1Ds7xDtPRa/?mibextid=wwXIfr"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <span class="contact-icon">f</span>
+
+                <span>
+                    <strong>Facebook</strong><br>
+                    <small>Trang cá nhân của tôi</small>
+                </span>
+
+            </a>
+
+            <a class="contact-item" href="tel:0843898388">
+
+                <span class="contact-icon phone-icon">☎</span>
+
+                <span>
+                    <strong>Điện thoại</strong><br>
+                    <small>0843898388</small>
+                </span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<footer>
+
+    <div class="logo">NINH<span>.DEV</span></div>
+
+    <p>© 2026 Phạm Trần Hải Ninh</p>
+
+    <p>Trường THPT Hòn Gai | Lớp 12A4</p>
+
+    <p style="color:#2563eb;font-weight:700">
+        Dream big. Learn more. Keep moving.
+    </p>
+
+</footer>
+
+
+
+<script>
+
+const sections = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("active");
+
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        },
+        { threshold: 0.1 }
+    );
+
+    sections.forEach(section => {
+        observer.observe(section);
+    });
+
+} else {
+
+    sections.forEach(section => {
+        section.classList.add("active");
+    });
+
+}
+
+</script>
